@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Survey Form</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Customer Satisfaction Survey</h1>
+    <p class="subtitle">Help us improve by answering a few quick questions.</p>
+  </header>
+
+  <main class="container">
+    <form id="surveyForm" novalidate>
+      <!-- Section: Basic Info -->
+      <fieldset>
+        <legend>Basic Information</legend>
+
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required />
+            <small class="error" data-error-for="name"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            <small class="error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="12" max="120" placeholder="24" />
+            <small class="hint">Optional, numbers only.</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <span class="label">Gender</span>
+            <div class="options">
+              <label><input type="radio" name="gender" value="Male" /> Male</label>
+              <label><input type="radio" name="gender" value="Female" /> Female</label>
+              <label><input type="radio" name="gender" value="Other" /> Other</label>
+              <label><input type="radio" name="gender" value="Prefer not to say" /> Prefer not to say</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="role">Your Role <span class="req">*</span></label>
+            <select id="role" name="role" required>
+              <option value="">Select role</option>
+              <option>Student</option>
+              <option>Professional</option>
+              <option>Business Owner</option>
+              <option>Retired</option>
+              <option>Other</option>
+            </select>
+            <small class="error" data-error-for="role"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section: Experience -->
+      <fieldset>
+        <legend>Your Experience</legend>
+
+        <div class="field">
+          <label for="satisfaction">Overall Satisfaction <span class="req">*</span></label>
+          <div id="rating" class="rating" aria-label="Rate from 1 to 5">
+            <!-- Stars are buttons; JS binds them -->
+            <button type="button" data-value="1" aria-label="1 star">★</button>
+            <button type="button" data-value="2" aria-label="2 stars">★</button>
+            <button type="button" data-value="3" aria-label="3 stars">★</button>
+            <button type="button" data-value="4" aria-label="4 stars">★</button>
+            <button type="button" data-value="5" aria-label="5 stars">★</button>
+          </div>
+          <input type="hidden" id="satisfaction" name="satisfaction" required />
+          <small class="error" data-error-for="satisfaction"></small>
+        </div>
+
+        <div class="field">
+          <label for="usage">How often do you use our product?</label>
+          <select id="usage" name="usage">
+            <option value="">Select frequency</option>
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+            <option>Rarely</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="label">Which features do you use? (Select all that apply)</span>
+          <div class="options">
+            <label><input type="checkbox" name="features" value="Dashboard" /> Dashboard</label>
+            <label><input type="checkbox" name="features" value="Reports" /> Reports</label>
+            <label><input type="checkbox" name="features" value="Notifications" /> Notifications</label>
+            <label><input type="checkbox" name="features" value="Integrations" /> Integrations</label>
+            <label><input type="checkbox" name="features" value="Mobile App" /> Mobile App</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="nps">How likely are you to recommend us? (0–10)</label>
+          <input type="range" id="nps" name="nps" min="0" max="10" value="8" />
+          <div class="range-value" id="npsValue">8</div>
+        </div>
+
+        <div class="field">
+          <label for="comments">Any comments or suggestions?</label>
+          <textarea id="comments" name="comments" rows="5" maxlength="300" placeholder="Tell us what we can improve..."></textarea>
+          <div class="muted">
+            <span id="charCount">0</span>/300
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section: Consent -->
+      <fieldset>
+        <legend>Consent</legend>
+        <label class="checkbox">
+          <input type="checkbox" id="consent" name="consent" required />
+          I agree to the processing of my data for improving services. <span class="req">*</span>
+        </label>
+        <small class="error" data-error-for="consent"></small>
+      </fieldset>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="button" id="saveDraft" class="btn secondary">Save Draft</button>
+        <button type="reset" class="btn ghost">Reset</button>
+        <button type="submit" class="btn primary">Submit</button>
+      </div>
+
+      <!-- Form status -->
+      <div id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- Submission summary -->
+    <section id="summary" class="summary hidden" aria-live="polite">
+      <h2>Thanks for your feedback! 🎉</h2>
+      <p>Here’s a summary of what you submitted:</p>
+      <pre id="summaryContent"></pre>
+      <button id="newResponse" class="btn">Submit another response</button>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> Survey Inc. · Built with HTML, CSS & JS</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

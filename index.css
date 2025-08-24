@@ -1,0 +1,173 @@
+:root {
+  --bg: #0f172a;         
+  --card: #111827;       
+  --muted: #9ca3af;     
+  --text: #e5e7eb;       
+  --accent: #6366f1;     
+  --accent-2: #22d3ee;   
+  --danger: #f87171;     
+  --ok: #34d399;         
+  --border: #1f2937;     
+  --focus: #60a5fa;      
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(99,102,241,.12), transparent),
+              radial-gradient(900px 500px at 120% 10%, rgba(34,211,238,.10), transparent),
+              var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header h1 {
+  margin: 16px 0 4px;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  letter-spacing: .2px;
+}
+.subtitle {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+form, .summary {
+  background: linear-gradient(180deg, rgba(255,255,255,.02), transparent), var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0 20px;
+}
+legend {
+  padding: 0 8px;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label, label { font-weight: 600; }
+.req { color: var(--danger); }
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  background: #0b1220;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(96,165,250,.25);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.options label { font-weight: 500; color: #d1d5db; }
+
+.rating {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 28px;
+  user-select: none;
+}
+.rating button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
+  transition: transform .1s ease;
+  line-height: 1;
+}
+.rating button:hover { transform: scale(1.1); }
+.rating button.active { color: #fbbf24; } /* amber-300 */
+.rating button.inactive { color: #374151; } /* gray-700 */
+
+.range-value {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.muted { color: var(--muted); font-size: .9rem; }
+
+.checkbox { display: flex; align-items: center; gap: 10px; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0b1220;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .1s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-color: transparent; }
+.btn.secondary { border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.error { color: var(--danger); min-height: 18px; }
+.hint { color: var(--muted); }
+
+#formStatus { margin-top: 10px; font-weight: 600; }
+#formStatus.ok { color: var(--ok); }
+#formStatus.bad { color: var(--danger); }
+
+.summary { margin-top: 18px; }
+.summary pre {
+  background: #0b1220;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: auto;
+  max-height: 340px;
+}
+.hidden { display: none; }
+
+.footer { text-align: center; color: var(--muted); margin: 28px 0 12px; }
